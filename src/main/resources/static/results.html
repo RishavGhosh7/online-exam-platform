@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Online Exam Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>Online Exam Platform</h1>
+            <div class="nav-links">
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Exam Results</h2>
+        <div id="resultDetails" class="result-card"></div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Get result ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const resultId = urlParams.get('id');
+
+        if (resultId) {
+            fetch(`/api/results/${resultId}`, {
+                credentials: 'include'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayResult(data.data);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function displayResult(result) {
+            const container = document.getElementById('resultDetails');
+            container.innerHTML = `
+                <h3>Exam Result</h3>
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <label>Total Questions:</label>
+                        <span>${result.totalQuestions}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Attempted:</label>
+                        <span>${result.attemptedQuestions}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Correct Answers:</label>
+                        <span>${result.correctAnswers}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Wrong Answers:</label>
+                        <span>${result.wrongAnswers}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Total Marks:</label>
+                        <span>${result.totalMarks}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Obtained Marks:</label>
+                        <span>${result.obtainedMarks}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Percentage:</label>
+                        <span>${result.percentage.toFixed(2)}%</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Status:</label>
+                        <span class="status ${result.status.toLowerCase()}">${result.status}</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Time Taken:</label>
+                        <span>${Math.floor(result.timeTaken / 60)}:${(result.timeTaken % 60).toString().padStart(2, '0')}</span>
+                    </div>
+                </div>
+                <a href="/dashboard.html" class="btn-primary">Back to Dashboard</a>
+            `;
+        }
+    </script>
+</body>
+</html>

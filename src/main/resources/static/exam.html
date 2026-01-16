@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Exam - Online Exam Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/exam.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>Online Exam Platform</h1>
+            <div class="nav-links">
+                <div class="timer" id="timer">Time: 00:00</div>
+                <a href="/dashboard.html">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="exam-header">
+            <h2 id="examTitle"></h2>
+            <p id="examDescription"></p>
+        </div>
+
+        <div class="exam-content">
+            <div class="question-navigation">
+                <div id="questionNumbers"></div>
+            </div>
+
+            <div class="question-container">
+                <div id="questionArea"></div>
+                <div class="question-actions">
+                    <button id="prevBtn" class="btn-secondary">Previous</button>
+                    <button id="nextBtn" class="btn-primary">Next</button>
+                    <button id="submitBtn" class="btn-danger" style="display: none;">Submit Exam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/exam.js"></script>
+    <script src="/js/timer.js"></script>
+</body>
+</html>

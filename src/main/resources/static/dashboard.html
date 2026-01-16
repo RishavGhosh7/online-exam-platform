@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Online Exam Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>Online Exam Platform</h1>
+            <div class="nav-links">
+                <span id="userInfo"></span>
+                <a href="/profile.html">Profile</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="adminDashboard" style="display: none;">
+            <h2>Admin Dashboard</h2>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Exams</h3>
+                    <p id="examCount">0</p>
+                    <a href="/admin/exams.html" class="btn-link">Manage Exams</a>
+                </div>
+                <div class="card">
+                    <h3>Results</h3>
+                    <p id="resultCount">0</p>
+                    <a href="/admin/reports.html" class="btn-link">View Reports</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="studentDashboard">
+            <h2>Student Dashboard</h2>
+            <div class="dashboard-section">
+                <h3>Available Exams</h3>
+                <div id="examsList" class="exams-grid"></div>
+            </div>
+            <div class="dashboard-section">
+                <h3>My Results</h3>
+                <div id="resultsList" class="results-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/student.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
